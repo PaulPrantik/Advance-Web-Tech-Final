@@ -1,7 +1,17 @@
+import DashboardHeader from './components/DashboardHeader'
+
 function App() {
   return (
-    <div>
-      <h1>Student Dashboard</h1>
+  <div>
+      <DashboardHeader
+
+
+        title="Student Dashboard"
+        tagline="Track students, courses and performance in one place"
+        
+        
+        navItems={['Home', 'Students', 'Courses', 'Reports']}
+      />
     </div>
   )
 }
