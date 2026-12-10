@@ -1,6 +1,6 @@
 export const initialStudents = [
   {
-    id: 2201,
+    id: 23510161,
     name: 'Prantik Paul',
     avatar: '/avatars/prantikk.jpg',
     gpa: 3.8,
@@ -11,10 +11,10 @@ export const initialStudents = [
     ],
   },
   {
-    id: 2202,
-    name: 'Sadman Sakib Arnob',
-    avatar: 'https://i.pravatar.cc/150?img=53',
-    gpa: 3.5,
+    id: 1002,
+    name: 'Ayesha Rahman',
+    avatar: 'https://i.pravatar.cc/150?img=47',
+    gpa: 3.6,
     major: 'Software Engineering',
     courses: [
       { name: 'Algorithms', color: '#e11d48' },
@@ -22,36 +22,25 @@ export const initialStudents = [
     ],
   },
   {
-    id: 2203,
-    name: 'Mehzabin Tasnim Orpa',
-    avatar: 'https://i.pravatar.cc/150?img=25',
-    gpa: 3.7,
+    id: 1003,
+    name: 'Tanvir Hasan',
+    avatar: 'https://i.pravatar.cc/150?img=12',
+    gpa: 3.2,
     major: 'Information Technology',
     courses: [
       { name: 'Networking', color: '#7c3aed' },
-      { name: 'Cloud Basics', color: '#d97706' },
+      { name: 'Security', color: '#d97706' },
     ],
   },
   {
-    id: 2204,
-    name: 'Rafsan Jabir Chowdhury',
-    avatar: 'https://i.pravatar.cc/150?img=60',
-    gpa: 3.1,
+    id: 1004,
+    name: 'Nusrat Jahan',
+    avatar: 'https://i.pravatar.cc/150?img=32',
+    gpa: 3.9,
     major: 'Data Science',
     courses: [
       { name: 'Statistics', color: '#059669' },
-      { name: 'Data Mining', color: '#e11d48' },
-    ],
-  },
-  {
-    id: 2205,
-    name: 'Tahmida Binte Alam',
-    avatar: 'https://i.pravatar.cc/150?img=44',
-    gpa: 3.9,
-    major: 'Cyber Security',
-    courses: [
-      { name: 'Cryptography', color: '#7c3aed' },
-      { name: 'Ethical Hacking', color: '#0d9488' },
+      { name: 'Machine Learning', color: '#e11d48' },
     ],
   },
 ]
