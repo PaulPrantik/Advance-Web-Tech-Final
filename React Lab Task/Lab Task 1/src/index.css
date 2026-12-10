@@ -77,3 +77,89 @@ body {
 .header-nav a:hover {
   border-bottom-color: white;
 }
+
+
+.stat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 4px var(--space-md);
+  font-size: var(--font-size-sm);
+}
+
+.stat-badge-label {
+  color: var(--color-text-muted);
+}
+
+.stat-badge-value {
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.course-tag {
+  display: inline-block;
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.student-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-lg);
+  text-align: center;
+}
+
+.student-avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-border);
+}
+
+.student-name {
+  margin: var(--space-md) 0 var(--space-sm);
+  font-size: var(--font-size-lg);
+}
+
+.student-meta {
+  margin: 2px 0;
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.student-courses {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+
+
+ 
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.summary {
+  display: flex;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-lg);
+}

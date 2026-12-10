@@ -19,13 +19,21 @@ function DashboardHeader({ title, tagline, navItems }) {
           </a>
         ))}
       </nav>
+
+
+
     </header>
   )
 }
 
+
+
+
 DashboardHeader.propTypes = {
   title: PropTypes.string.isRequired,
+ 
   tagline: PropTypes.string.isRequired,
+  
   navItems: PropTypes.arrayOf(PropTypes.string).isRequired,
 }
 
