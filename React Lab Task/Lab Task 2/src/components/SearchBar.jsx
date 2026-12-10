@@ -5,16 +5,11 @@ function SearchBar({ query, onQueryChange }) {
     <input
       className="search-bar"
       type="text"
-      
-      
       placeholder="Search by name or major..."
       value={query}
       onChange={(e) => onQueryChange(e.target.value)}
     />
- 
-
-
-)
+  )
 }
 
 SearchBar.propTypes = {

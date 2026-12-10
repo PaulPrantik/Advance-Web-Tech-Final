@@ -157,7 +157,6 @@ body {
   gap: var(--space-lg);
 }
 
-/* ---------- Spinner ---------- */
 .spinner-wrap {
   display: flex;
   flex-direction: column;
@@ -180,4 +179,101 @@ body {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* ---------- SearchBar ---------- */
+.search-bar {
+  width: 100%;
+  padding: var(--space-md);
+  margin-bottom: var(--space-lg);
+  font-size: var(--font-size-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.search-bar:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--color-text-muted);
+  padding: var(--space-xl);
+}
+
+
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.fav-count {
+  background: rgba(255, 255, 255, 0.2);
+  padding: 4px var(--space-md);
+  border-radius: 999px;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.student-card {
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: var(--space-md);
+  right: var(--space-md);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.fav-btn.active {
+  color: #f59e0b;
+}
+
+
+
+.sort-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-lg);
+}
+
+.sort-label {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.sort-btn {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px var(--space-md);
+  font-size: var(--font-size-sm);
+  cursor: pointer;
+}
+
+
+
+.sort-btn:hover {
+  border-color: var(--color-primary);
+}
+
+
+
+.sort-btn.active {
+  background: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
 }
