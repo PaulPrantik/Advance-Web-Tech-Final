@@ -4,7 +4,7 @@ import StatBadge from './components/StatBadge'
 
 const students = [
   {
-    id: 2351016,
+    id: 23510161,
     name: 'Prantik Paul',
     avatar: '/avatars/prantikk.jpg',
     gpa: 3.8,
@@ -16,7 +16,7 @@ const students = [
   },
   {
     id: 1002,
-    name: 'Ayesha Rahman',
+    name: 'Mehzabin Tasnim Orpa',
     avatar: 'https://i.pravatar.cc/150?img=47',
     gpa: 3.6,
     major: 'Software Engineering',
@@ -27,7 +27,7 @@ const students = [
   },
   {
     id: 1003,
-    name: 'Tanvir Hasan',
+    name: 'Sadman Sakib Arnob',
     avatar: 'https://i.pravatar.cc/150?img=12',
     gpa: 3.2,
     major: 'Information Technology',
@@ -63,12 +63,9 @@ function App() {
         navItems={['Home', 'Students', 'Courses', 'Reports']}
       />
 
-
       <main className="main">
-
-
+        
         <section className="summary">
-          
           <StatBadge label="Total Students" value={totalStudents} />
           <StatBadge label="Average GPA" value={averageGpa} />
         </section>
@@ -77,11 +74,16 @@ function App() {
           {students.map((student) => (
             <StudentCard
               key={student.id}
+              
+              
               name={student.name}
               id={student.id}
               avatar={student.avatar}
+             
+             
               gpa={student.gpa}
               major={student.major}
+              
               courses={student.courses}
             />
           ))}
