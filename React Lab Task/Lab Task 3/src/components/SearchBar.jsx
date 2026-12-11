@@ -1,20 +1,17 @@
-import PropTypes from 'prop-types'
+import { useStudents } from '../context/useStudents'
 
-function SearchBar({ query, onQueryChange }) {
+function SearchBar() {
+  const { query, setQuery } = useStudents()
+
   return (
     <input
       className="search-bar"
       type="text"
       placeholder="Search by name or major..."
       value={query}
-      onChange={(e) => onQueryChange(e.target.value)}
+      onChange={(e) => setQuery(e.target.value)}
     />
   )
-}
-
-SearchBar.propTypes = {
-  query: PropTypes.string.isRequired,
-  onQueryChange: PropTypes.func.isRequired,
 }
 
 export default SearchBar

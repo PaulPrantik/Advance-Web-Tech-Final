@@ -1,7 +1,6 @@
-import { createContext, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import PropTypes from 'prop-types'
-
-export const ThemeContext = createContext(null)
+import { ThemeContext } from './themeContextObject'
 
 export function ThemeProvider({ children }) {
   const [theme, setTheme] = useState('light')

@@ -3,9 +3,7 @@ import PropTypes from 'prop-types'
 function StatBadge({ label, value }) {
   return (
     <div className="stat-badge">
-      
       <span className="stat-badge-label">{label}</span>
-      
       <span className="stat-badge-value">{value}</span>
     </div>
   )
