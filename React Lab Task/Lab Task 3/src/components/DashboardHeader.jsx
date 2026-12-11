@@ -1,11 +1,18 @@
 import PropTypes from 'prop-types'
-
+import { useTheme } from '../context/useTheme'
 function DashboardHeader({ title, tagline, navItems, favoriteCount }) {
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <header className="header">
       <div className="header-top">
         <h1 className="header-title">{title}</h1>
-        <span className="fav-count">★ Favorites: {favoriteCount}</span>
+        <div className="header-actions">
+          <span className="fav-count">★ Favorites: {favoriteCount}</span>
+          <button className="theme-btn" onClick={toggleTheme}>
+            {theme === 'light' ? 'Dark mode' : 'Light mode'}
+          </button>
+        </div>
       </div>
       <p className="header-tagline">{tagline}</p>
       <nav className="header-nav">
