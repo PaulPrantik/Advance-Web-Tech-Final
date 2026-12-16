@@ -13,7 +13,7 @@ export const initialStudents = [
   {
     id: 2202,
     name: 'Sadman Sakib Arnob',
-    avatar: 'https://i.pravatar.cc/150?img=53',
+    avatar: '',
     gpa: 3.5,
     major: 'Software Engineering',
     courses: [
@@ -24,7 +24,7 @@ export const initialStudents = [
   {
     id: 2203,
     name: 'Mehzabin Tasnim Orpa',
-    avatar: 'https://i.pravatar.cc/150?img=25',
+    avatar: '',
     gpa: 3.7,
     major: 'Information Technology',
     courses: [
@@ -35,7 +35,7 @@ export const initialStudents = [
   {
     id: 2204,
     name: 'Rafsan Jabir Chowdhury',
-    avatar: 'https://i.pravatar.cc/150?img=60',
+    avatar: '',
     gpa: 3.1,
     major: 'Data Science',
     courses: [
@@ -46,7 +46,7 @@ export const initialStudents = [
   {
     id: 2205,
     name: 'Tahmida Binte Alam',
-    avatar: 'https://i.pravatar.cc/150?img=44',
+    avatar: '',
     gpa: 3.9,
     major: 'Cyber Security',
     courses: [
