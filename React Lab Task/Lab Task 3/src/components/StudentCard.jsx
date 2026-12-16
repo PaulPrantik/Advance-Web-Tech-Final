@@ -1,25 +1,35 @@
 import PropTypes from 'prop-types'
 import CourseTag from './CourseTag'
+
 import StatBadge from './StatBadge'
+
 import { useStudents } from '../context/useStudents'
 
 function StudentCard({ name, id, avatar, gpa, major, courses }) {
-  const { favoriteIds, toggleFavorite } = useStudents()
+
+
+  const { favoriteIds, toggleFavorite, removeStudent } = useStudents()
   const isFavorite = favoriteIds.includes(id)
 
   return (
     <article className="student-card">
       <button
-        className={isFavorite ? 'fav-btn active' : 'fav-btn'}
-        onClick={() => toggleFavorite(id)}
+        className={isFavorite ? 
+          
+          'fav-btn active' : 'fav-btn'}
+
+          onClick={() => toggleFavorite(id)}
         aria-label="Toggle favorite"
       >
+
         {isFavorite ? '★' : '☆'}
       </button>
 
       <img className="student-avatar" src={avatar} alt={name} />
+
       <h3 className="student-name">{name}</h3>
       <p className="student-meta">ID: {id}</p>
+
       <p className="student-meta">{major}</p>
 
       <StatBadge label="GPA" value={gpa} />
@@ -28,11 +38,19 @@ function StudentCard({ name, id, avatar, gpa, major, courses }) {
         {courses.map((course) => (
           <CourseTag
             key={course.name}
+
+
             courseName={course.name}
             color={course.color}
           />
         ))}
+
+
       </div>
+
+      <button className="remove-btn" onClick={() => removeStudent(id)}>
+        Remove
+      </button>
     </article>
   )
 }
@@ -40,12 +58,18 @@ function StudentCard({ name, id, avatar, gpa, major, courses }) {
 StudentCard.propTypes = {
   name: PropTypes.string.isRequired,
   id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+
+
   avatar: PropTypes.string.isRequired,
+
   gpa: PropTypes.number.isRequired,
+  
   major: PropTypes.string.isRequired,
+
   courses: PropTypes.arrayOf(
     PropTypes.shape({
       name: PropTypes.string.isRequired,
+
       color: PropTypes.string.isRequired,
     })
   ).isRequired,
