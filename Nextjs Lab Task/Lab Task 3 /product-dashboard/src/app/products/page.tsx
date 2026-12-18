@@ -5,9 +5,13 @@ import type { FormEvent } from "react";
 import Link from "next/link";
 import ProductCard from "@/custom_components/ProductCard";
 import Button from "@/custom_components/Button";
+import ProductSkeleton from "@/custom_components/ProductSkeleton";
+import ErrorAlert from "@/custom_components/ErrorAlert";
 import type {
   Product,
+
   ProductListResponse,
+  
   ProductResponse,
 } from "@/types/product";
 import { api, getApiError } from "@/services/api";
@@ -148,9 +152,11 @@ export default function ProductsPage() {
         </Button>
       </form>
 
-      {loading && <p>Loading...</p>}
-      {error && <p role="alert">{error}</p>}
-      {actionError && <p role="alert">{actionError}</p>}
+      {loading && <ProductSkeleton />}
+
+      {error && <ErrorAlert message={error} />}
+
+      {actionError && <ErrorAlert message={actionError} />}
 
       {!loading && !error && products.length === 0 && (
         <p>No products yet</p>
@@ -166,7 +172,9 @@ export default function ProductsPage() {
               onDelete={handleDelete}
               busy={busy}
             />
-          ))}
+            
+            
+            ))}
         </div>
       )}
     </main>

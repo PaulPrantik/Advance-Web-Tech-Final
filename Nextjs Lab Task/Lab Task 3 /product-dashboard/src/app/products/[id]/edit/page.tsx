@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import ProductForm from "@/custom_components/ProductForm";
+import ProductSkeleton from "@/custom_components/ProductSkeleton";
+import ErrorAlert from "@/custom_components/ErrorAlert";
 import type {
   Product,
   ProductResponse,
@@ -28,6 +30,7 @@ export default function EditProductPage() {
         );
 
         setProduct(response.data.data);
+        setError("");
       } catch (error) {
         setError(getApiError(error));
       } finally {
@@ -66,9 +69,9 @@ export default function EditProductPage() {
     <main className="page-content">
       <h1>Edit Product</h1>
 
-      {loading && <p>Loading...</p>}
+      {loading && <ProductSkeleton />}
 
-      {error && <p role="alert">{error}</p>}
+      {error && <ErrorAlert message={error} />}
 
       {product && (
         <ProductForm

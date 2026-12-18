@@ -2,13 +2,18 @@
 
 import { useEffect, useState } from "react";
 import type { Product, ProductListResponse } from "@/types/product";
+
 import { api, getApiError } from "@/services/api";
+
+import ProductSkeleton from "@/custom_components/ProductSkeleton";
+
+import ErrorAlert from "@/custom_components/ErrorAlert";
 
 export default function Home() {
   const [products, setProducts] = useState<Product[]>([]);
-  
-  const [loading, setLoading] = useState(true);
-  
+           
+            const [loading, setLoading] = useState(true);
+          
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -26,7 +31,6 @@ export default function Home() {
     loadProducts();
   }, []);
 
-  
   const totalProducts = products.length;
 
   const activeProducts = products.filter(
@@ -34,24 +38,20 @@ export default function Home() {
   ).length;
 
   const totalStock = products.reduce(
-    
     (total, product) => total + product.stock,
     0
   );
 
   return (
-
-<main className="mx-auto max-w-4xl space-y-3 p-5">
-  
-  <h1 className="text-3xl font-bold text-blue-600">
-   
-    Product Inventory Dashboard
-  </h1>
+    <main className="mx-auto max-w-4xl space-y-3 p-5">
+      <h1 className="text-3xl font-bold text-blue-600">
+        Product Inventory Dashboard
+      </h1>
 
       <p>Manage and monitor your product inventory.</p>
 
-      {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+      {loading && <ProductSkeleton />}
+      {error && <ErrorAlert message={error} />}
 
       {!loading && !error && (
         <>

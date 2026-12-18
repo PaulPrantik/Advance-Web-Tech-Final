@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import ProductForm from "@/custom_components/ProductForm";
+import ErrorAlert from "@/custom_components/ErrorAlert";
 import type { ProductFormValues } from "@/types/product";
 import { api, getApiError } from "@/services/api";
 
@@ -30,7 +31,9 @@ export default function NewProductPage() {
         name: values.name.trim(),
         description: values.description.trim() || undefined,
         price: Number(values.price),
-        stock: values.stock.trim() ? Number(values.stock) : undefined,
+        stock: values.stock.trim()
+          ? Number(values.stock)
+          : undefined,
         category: values.category.trim(),
         isActive: values.isActive,
       };
@@ -49,7 +52,7 @@ export default function NewProductPage() {
     <main className="page-content">
       <h1>Add Product</h1>
 
-      {error && <p role="alert">{error}</p>}
+      {error && <ErrorAlert message={error} />}
 
       <ProductForm
         initialValues={initialValues}

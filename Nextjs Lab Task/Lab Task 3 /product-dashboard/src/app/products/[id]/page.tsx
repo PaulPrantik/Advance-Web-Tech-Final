@@ -4,6 +4,9 @@ import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import PriceStockForm from "@/custom_components/PriceStockForm";
+import ProductSkeleton from "@/custom_components/ProductSkeleton";
+import ErrorAlert from "@/custom_components/ErrorAlert";
+import Button from "@/custom_components/Button";
 import type { Product, ProductResponse } from "@/types/product";
 import { api, getApiError } from "@/services/api";
 
@@ -78,9 +81,9 @@ export default function ProductDetails() {
 
   return (
     <main className="page-content">
-      {loading && <p>Loading...</p>}
+      {loading && <ProductSkeleton />}
 
-      {error && <p role="alert">{error}</p>}
+      {error && <ErrorAlert message={error} />}
 
       {product && (
         <>
@@ -95,17 +98,19 @@ export default function ProductDetails() {
           <p>Created At: {product.createdAt}</p>
           <p>Updated At: {product.updatedAt}</p>
 
-          <button
-            type="button"
-            className="action-button"
+          <Button
+            variant="secondary"
             onClick={handleToggle}
             disabled={submitting}
           >
             Toggle Active
-          </button>
+          </Button>
 
           <p>
-            <Link href={`/products/${id}/edit`} className="back-link">
+            <Link
+              href={`/products/${id}/edit`}
+              className="back-link"
+            >
               Edit Product
             </Link>
           </p>
