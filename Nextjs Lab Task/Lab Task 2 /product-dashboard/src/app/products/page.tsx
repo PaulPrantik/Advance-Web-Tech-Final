@@ -1,15 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import type { FormEvent } from "react";
 import Link from "next/link";
-
 import ProductCard from "@/custom_components/ProductCard";
+import type {
+  Product,
+  ProductListResponse,
+  ProductResponse,
+} from "@/types/product";
 
-import type { Product, ProductListResponse } from "@/types/product";
 
 import { api, getApiError } from "@/services/api";
+
+
 import styles from "./products.module.css";
 
 export default function ProductsPage() {
@@ -17,6 +21,8 @@ export default function ProductsPage() {
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [actionError, setActionError] = useState("");
+  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     async function loadProducts() {
@@ -38,6 +44,7 @@ export default function ProductsPage() {
 
     setLoading(true);
     setError("");
+    setActionError("");
 
     try {
       const response = keyword.trim()
@@ -55,6 +62,31 @@ export default function ProductsPage() {
     }
   }
 
+  async function handleToggle(id: number) {
+    setBusy(true);
+    setActionError("");
+
+    try {
+      await api.patch(`/products/${id}/toggle`);
+
+      const response = await api.get<ProductResponse>(
+        `/products/${id}`
+      );
+
+      const updatedProduct = response.data.data;
+
+      setProducts((previousProducts) =>
+        previousProducts.map((product) =>
+          product.id === id ? updatedProduct : product
+        )
+      );
+    } catch (error) {
+      setActionError(getApiError(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const categories = [
     ...new Set(products.map((product) => product.category)),
   ];
@@ -63,9 +95,9 @@ export default function ProductsPage() {
     <main className={styles.page}>
       <h1 className={styles.heading}>Products</h1>
 
-         <Link href="/products/new" className="back-link">
-      Add Product
-    </Link>
+      <Link href="/products/new" className="back-link">
+        Add Product
+      </Link>
 
       <div className={styles.categories}>
         {categories.map((category) => (
@@ -73,10 +105,6 @@ export default function ProductsPage() {
             key={category}
             href={`/products/category/${encodeURIComponent(category)}`}
           >
-
-
-
-
             {category}
           </Link>
         ))}
@@ -88,34 +116,33 @@ export default function ProductsPage() {
         <input
           id="search"
           type="search"
-          
           value={keyword}
-          
           onChange={(event) => setKeyword(event.target.value)}
           placeholder="Enter product name"
         />
 
-        <button type="submit" disabled={loading}>
-          
+        <button type="submit" disabled={loading || busy}>
           Search
-        
         </button>
       </form>
 
       {loading && <p>Loading...</p>}
       {error && <p>{error}</p>}
+      {actionError && <p role="alert">{actionError}</p>}
 
       {!loading && !error && products.length === 0 && (
         <p>No products yet</p>
       )}
 
       {!loading && !error && (
-        
         <div className={styles.grid}>
-         
           {products.map((product) => (
-           
-           <ProductCard key={product.id} product={product} />
+            <ProductCard
+              key={product.id}
+              product={product}
+              onToggle={handleToggle}
+              busy={busy}
+            />
           ))}
         </div>
       )}

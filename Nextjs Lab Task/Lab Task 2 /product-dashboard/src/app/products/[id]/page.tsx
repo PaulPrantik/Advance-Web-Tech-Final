@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 import { useParams } from "next/navigation";
 import Link from "next/link";
-
-
+import PriceStockForm from "@/custom_components/PriceStockForm";
 import type { Product, ProductResponse } from "@/types/product";
-
 import { api, getApiError } from "@/services/api";
 
 export default function ProductDetails() {
@@ -15,6 +12,7 @@ export default function ProductDetails() {
 
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
+  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
@@ -37,11 +35,52 @@ export default function ProductDetails() {
     loadProduct();
   }, [id]);
 
+  async function handleUpdate(price: number, stock: number) {
+    setSubmitting(true);
+    setError("");
+
+    try {
+      await api.patch(`/products/${id}`, {
+        price,
+        stock,
+      });
+
+      const response = await api.get<ProductResponse>(
+        `/products/${id}`
+      );
+
+      setProduct(response.data.data);
+    } catch (error) {
+      setError(getApiError(error));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
+  async function handleToggle() {
+    setSubmitting(true);
+    setError("");
+
+    try {
+      await api.patch(`/products/${id}/toggle`);
+
+      const response = await api.get<ProductResponse>(
+        `/products/${id}`
+      );
+
+      setProduct(response.data.data);
+    } catch (error) {
+      setError(getApiError(error));
+    } finally {
+      setSubmitting(false);
+    }
+  }
+
   return (
     <main className="page-content">
       {loading && <p>Loading...</p>}
 
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
 
       {product && (
         <>
@@ -55,6 +94,29 @@ export default function ProductDetails() {
           <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
           <p>Created At: {product.createdAt}</p>
           <p>Updated At: {product.updatedAt}</p>
+
+          <button
+            type="button"
+            className="action-button"
+            onClick={handleToggle}
+            disabled={submitting}
+          >
+            Toggle Active
+          </button>
+
+          <p>
+            <Link href={`/products/${id}/edit`} className="back-link">
+              Edit Product
+            </Link>
+          </p>
+
+          <PriceStockForm
+            key={`${product.id}-${product.price}-${product.stock}`}
+            price={product.price}
+            stock={product.stock}
+            onSubmit={handleUpdate}
+            submitting={submitting}
+          />
         </>
       )}
 
