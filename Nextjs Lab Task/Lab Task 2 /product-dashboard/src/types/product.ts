@@ -19,3 +19,9 @@ export type ProductListResponse = {
   count: number;
   data: Product[];
 };
+
+
+export type ProductResponse = {
+  message: string;
+  data: Product;
+};
