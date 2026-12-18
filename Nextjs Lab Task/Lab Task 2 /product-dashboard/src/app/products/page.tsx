@@ -9,11 +9,7 @@ import type {
   ProductListResponse,
   ProductResponse,
 } from "@/types/product";
-
-
 import { api, getApiError } from "@/services/api";
-
-
 import styles from "./products.module.css";
 
 export default function ProductsPage() {
@@ -87,6 +83,31 @@ export default function ProductsPage() {
     }
   }
 
+  async function handleDelete(id: number) {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this product?"
+    );
+
+    if (!confirmed) {
+      return;
+    }
+
+    setBusy(true);
+    setActionError("");
+
+    try {
+      await api.delete(`/products/${id}`);
+
+      setProducts((previousProducts) =>
+        previousProducts.filter((product) => product.id !== id)
+      );
+    } catch (error) {
+      setActionError(getApiError(error));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   const categories = [
     ...new Set(products.map((product) => product.category)),
   ];
@@ -141,6 +162,7 @@ export default function ProductsPage() {
               key={product.id}
               product={product}
               onToggle={handleToggle}
+              onDelete={handleDelete}
               busy={busy}
             />
           ))}

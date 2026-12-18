@@ -5,12 +5,14 @@ import styles from "./ProductCard.module.css";
 type ProductCardProps = {
   product: Product;
   onToggle?: (id: number) => Promise<void>;
+  onDelete?: (id: number) => Promise<void>;
   busy?: boolean;
 };
 
 export default function ProductCard({
   product,
   onToggle,
+  onDelete,
   busy,
 }: ProductCardProps) {
   return (
@@ -31,6 +33,17 @@ export default function ProductCard({
           disabled={busy}
         >
           Toggle Active
+        </button>
+      )}
+
+      {onDelete && (
+        <button
+          type="button"
+          className="action-button"
+          onClick={() => onDelete(product.id)}
+          disabled={busy}
+        >
+          Delete
         </button>
       )}
 
