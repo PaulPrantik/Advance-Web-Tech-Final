@@ -6,22 +6,24 @@
 }
 
 .heading {
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 15px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 600;
+  margin-bottom: 12px;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 20px;
+.page > a {
+  display: block;
+  width: fit-content;
+  margin: 10px auto;
 }
 
 .categories {
   display: flex;
+  justify-content: center;
   flex-wrap: wrap;
-  gap: 15px;
-  margin: 15px 0;
+  gap: 20px;
+  margin: 18px 0;
 }
 
 .categories a {
@@ -34,17 +36,29 @@
 
 .searchForm {
   display: flex;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 }
 
 .searchForm input {
-  border: 1px solid lightgray;
-  padding: 8px;
-  border-radius: 4px;
+  width: 250px;
   max-width: 100%;
+  padding: 8px;
+  border: 1px solid gray;
+  border-radius: 4px;
+}
+
+.searchForm input:focus {
+  outline: 2px solid var(--color-brand);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 @media (min-width: 768px) {

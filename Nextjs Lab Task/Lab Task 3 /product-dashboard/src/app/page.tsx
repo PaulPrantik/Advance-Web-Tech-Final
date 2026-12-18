@@ -44,9 +44,9 @@ export default function Home() {
 
   return (
     <main className="mx-auto max-w-4xl space-y-3 p-5">
-      <h1 className="text-3xl font-bold text-blue-600">
-        Product Inventory Dashboard
-      </h1>
+    <h1 className="text-3xl font-bold text-brand-dark dark:text-green-300">
+  Product Inventory Dashboard
+</h1>
 
       <p>Manage and monitor your product inventory.</p>
 
