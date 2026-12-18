@@ -63,6 +63,10 @@ export default function ProductsPage() {
     <main className={styles.page}>
       <h1 className={styles.heading}>Products</h1>
 
+         <Link href="/products/new" className="back-link">
+      Add Product
+    </Link>
+
       <div className={styles.categories}>
         {categories.map((category) => (
           <Link

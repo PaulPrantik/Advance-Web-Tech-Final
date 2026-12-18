@@ -25,3 +25,13 @@ export type ProductResponse = {
   message: string;
   data: Product;
 };
+
+
+export type ProductFormValues = {
+  name: string;
+  description: string;
+  price: string;
+  stock: string;
+  category: string;
+  isActive?: boolean;
+};
