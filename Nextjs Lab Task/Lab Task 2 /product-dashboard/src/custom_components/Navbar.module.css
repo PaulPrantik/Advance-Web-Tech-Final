@@ -1,0 +1,19 @@
+.navbar {
+  display: flex;
+  gap: 24px;
+  padding: 16px 20px;
+  border-bottom: 1px solid lightgray;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.active {
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
