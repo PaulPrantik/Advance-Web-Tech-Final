@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 import Link from "next/link";
 import ProductCard from "@/custom_components/ProductCard";
+import Button from "@/custom_components/Button";
 import type {
   Product,
   ProductListResponse,
@@ -142,13 +143,13 @@ export default function ProductsPage() {
           placeholder="Enter product name"
         />
 
-        <button type="submit" disabled={loading || busy}>
+        <Button type="submit" disabled={loading || busy}>
           Search
-        </button>
+        </Button>
       </form>
 
       {loading && <p>Loading...</p>}
-      {error && <p>{error}</p>}
+      {error && <p role="alert">{error}</p>}
       {actionError && <p role="alert">{actionError}</p>}
 
       {!loading && !error && products.length === 0 && (

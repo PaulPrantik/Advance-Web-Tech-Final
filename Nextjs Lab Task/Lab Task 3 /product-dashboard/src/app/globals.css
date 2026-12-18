@@ -1,6 +1,13 @@
 
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #526347;
+  --color-brand-dark: #34432c;
+}
+
 :root {
   --card-background: #d9dec8;
   --card-text: #333333;

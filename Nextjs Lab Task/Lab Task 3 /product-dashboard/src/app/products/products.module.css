@@ -1,5 +1,6 @@
 .page {
-  max-width: 900px;
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 20px;
 }
@@ -7,46 +8,53 @@
 .heading {
   font-size: 24px;
   font-weight: bold;
-  margin-bottom: 20px;
+  margin-bottom: 15px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 16px;
-}
-
-
-
-
-
-
-.searchForm {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 20px;
-}
-
-.searchForm input,
-.searchForm button {
-  border: 1px solid lightgray;
-  padding: 8px;
-  border-radius: 4px;
-}
-
-.searchForm button {
-  cursor: pointer;
+  grid-template-columns: 1fr;
+  gap: 20px;
 }
 
 .categories {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
+  gap: 15px;
+  margin: 15px 0;
 }
 
 .categories a {
   text-decoration: underline;
+}
+
+.categories a:hover {
+  opacity: 0.7;
+}
+
+.searchForm {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.searchForm input {
+  border: 1px solid lightgray;
+  padding: 8px;
+  border-radius: 4px;
+  max-width: 100%;
+}
+
+@media (min-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
 }

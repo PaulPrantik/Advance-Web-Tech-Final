@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 import type { ProductFormValues } from "@/types/product";
-import styles from "./ProductForm.module.css";
+import Button from "./Button";
 
 type ProductFormProps = {
   initialValues: ProductFormValues;
@@ -19,18 +19,32 @@ export default function ProductForm({
   submitLabel,
 }: ProductFormProps) {
   const [values, setValues] = useState(initialValues);
+  const [submitted, setSubmitted] = useState(false);
+
+  const inputStyle =
+    "w-full rounded border border-gray-300 p-2 outline-none focus:ring-2 focus:ring-brand dark:bg-gray-800 dark:border-gray-600 dark:text-white";
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSubmitted(true);
     await onSubmit(values);
   }
 
   return (
-    <form onSubmit={handleSubmit} className={styles.form} noValidate>
-      <label className={styles.field}>
+    <form
+      onSubmit={handleSubmit}
+      className="max-w-lg space-y-4"
+      noValidate
+    >
+      <label className="block">
         Name
         <input
           type="text"
+          className={`${inputStyle} ${
+            submitted && !values.name.trim()
+              ? "border-red-500!"
+              : ""
+          }`}
           value={values.name}
           onChange={(e) =>
             setValues({ ...values, name: e.target.value })
@@ -38,9 +52,10 @@ export default function ProductForm({
         />
       </label>
 
-      <label className={styles.field}>
+      <label className="block">
         Description (optional)
         <textarea
+          className={inputStyle}
           value={values.description}
           onChange={(e) =>
             setValues({ ...values, description: e.target.value })
@@ -48,11 +63,16 @@ export default function ProductForm({
         />
       </label>
 
-      <label className={styles.field}>
+      <label className="block">
         Price
         <input
           type="number"
           step="0.01"
+          className={`${inputStyle} ${
+            submitted && Number(values.price) <= 0
+              ? "border-red-500!"
+              : ""
+          }`}
           value={values.price}
           onChange={(e) =>
             setValues({ ...values, price: e.target.value })
@@ -60,10 +80,15 @@ export default function ProductForm({
         />
       </label>
 
-      <label className={styles.field}>
+      <label className="block">
         Stock (optional)
         <input
           type="number"
+          className={`${inputStyle} ${
+            submitted && Number(values.stock) < 0
+              ? "border-red-500!"
+              : ""
+          }`}
           value={values.stock}
           onChange={(e) =>
             setValues({ ...values, stock: e.target.value })
@@ -71,10 +96,15 @@ export default function ProductForm({
         />
       </label>
 
-      <label className={styles.field}>
+      <label className="block">
         Category
         <input
           type="text"
+          className={`${inputStyle} ${
+            submitted && !values.category.trim()
+              ? "border-red-500!"
+              : ""
+          }`}
           value={values.category}
           onChange={(e) =>
             setValues({ ...values, category: e.target.value })
@@ -82,7 +112,7 @@ export default function ProductForm({
         />
       </label>
 
-      <label className={styles.checkbox}>
+      <label className="flex items-center gap-2">
         <input
           type="checkbox"
           checked={values.isActive ?? true}
@@ -93,9 +123,9 @@ export default function ProductForm({
         Active
       </label>
 
-      <button type="submit" disabled={submitting}>
+      <Button type="submit" disabled={submitting}>
         {submitting ? "Saving..." : submitLabel}
-      </button>
+      </Button>
     </form>
   );
 }
