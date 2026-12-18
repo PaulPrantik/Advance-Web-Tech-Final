@@ -22,3 +22,12 @@
 .page-content p {
   margin-bottom: 10px;
 }
+
+
+.back-link {
+  text-decoration: underline;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+}
