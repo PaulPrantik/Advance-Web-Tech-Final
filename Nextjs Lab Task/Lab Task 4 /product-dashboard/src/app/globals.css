@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #526347;
+  --color-brand-dark: #34432c;
+}
+
+.dark {
+  --color-gray-950: #181818;
+  --color-gray-900: #242424;
+  --color-gray-800: #303030;
+  --color-gray-700: #414141;
+}
+
+.page-content {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.page-content h1 {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.page-content p {
+  margin-bottom: 10px;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 12px 0;
+  text-decoration: underline;
+}
+
+.back-link:hover {
+  opacity: 0.7;
+}
